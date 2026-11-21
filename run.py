@@ -11,6 +11,7 @@ def main():
     args = sys.argv[1:]
     usage = '''Usage: python run.py COMMAND [OPTIONS]
   benchmark FILE [FILE ...]    Compare CSVs with the fixed full HMDA reference
+  diversity                    Audit the published two-party run against its holdout
   prepare                      Prepare a new split (existing data is protected)
   tabddpm train|sample          Train or sample TabDDPM
   ctgan train|sample            Train or sample CTGAN
@@ -26,6 +27,8 @@ Explicit paths are relative to your current working directory.
     command, *rest = args
     if command == 'benchmark':
         module, forwarded = 'evaluation.benchmark', rest
+    elif command == 'diversity':
+        module, forwarded = 'evaluation.diversity', rest
     elif command == 'prepare':
         module, forwarded = 'hmda', ['prepare', *rest]
     elif command in ['tabddpm', 'ctgan'] and rest and rest[0] in ['train', 'sample']:

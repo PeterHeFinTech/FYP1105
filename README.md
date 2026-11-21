@@ -119,3 +119,18 @@ conditional fidelity, tails, and logistic/random-forest detection scores with
 real-vs-real calibration. This full-reference comparison includes generator
 training records; the older `evaluate` command remains the held-out split check.
 See [evaluation details](docs/evaluation.md) for protocol, options and limits.
+
+## Two-party generator fidelity and diversity
+
+The two-worker experiment generates one 99-column application from an action code
+and noise. The updated [fidelity and diversity benchmark](docs/federated_diversity.md)
+compares the published sample with the original Delaware holdout. Its figures
+show within-outcome financial spread and coverage of combinations of fields
+belonging to different workers. The reproduced audit and plotted results are
+under [outputs/federated_audit](outputs/federated_audit/). This checked-in audit
+does not rerun the optional classifier refit; the meeting deck cites the report's
+separate 17 November refit.
+
+See [model improvements and editable meeting visuals](docs/model_improvements.md)
+for the opt-in categorical loan-term experiment, training seeds, five PNG/SVG
+figures, editable PowerPoint, and VS Code publishing instructions.

@@ -1,0 +1,32 @@
+{
+  "raw_sha256": "d50b670066605da9041870415d7b63d2eb2d51fe1bd35f2f489d2cc7835a1c4f",
+  "synthetic_sha256": "63f82cb55b87a81ca776f367766e71588d36759a3768a1efdd25fc698ae21f50",
+  "seed": 42,
+  "repeats": 50,
+  "train_rows": 27116,
+  "holdout_rows": 6780,
+  "synthetic_rows": 10000,
+  "actions": {
+    "real": {
+      "1": 4862,
+      "3": 1720,
+      "2": 198
+    },
+    "synthetic": {
+      "1": 7164,
+      "3": 2534,
+      "2": 302
+    }
+  },
+  "matched_defined_metrics": 346,
+  "undefined_metrics": 14,
+  "duplicate_rows_after_first": 0,
+  "exact_training_matches": 0,
+  "environment": {
+    "python": "3.11.5",
+    "pandas": "2.0.3",
+    "numpy": "1.23.5",
+    "sklearn": "1.4.1.post1"
+  },
+  "refit": false
+}

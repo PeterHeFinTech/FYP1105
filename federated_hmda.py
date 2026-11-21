@@ -100,12 +100,15 @@ def main():
     parser.add_argument('--epochs', type=int, default=100)
     parser.add_argument('--steps', type=int)
     parser.add_argument('--rows', type=int, default=10000)
+    parser.add_argument('--categorical-loan-term', action='store_true',
+                        help='Learn reported loan-term categories instead of continuous months')
+    parser.add_argument('--seed', type=int, default=42)
     args = parser.parse_args()
     if min(args.epochs, args.rows, args.steps or 1) < 1:
         parser.error('epochs, rows and steps must be positive')
     torch.set_num_threads(2)
-    torch.manual_seed(42)
-    rng = np.random.default_rng(42)
+    torch.manual_seed(args.seed)
+    rng = np.random.default_rng(args.seed)
     schema = json.loads((args.source/'report.json').read_text())
     shared = schema['shared']
     private = [schema['party_a_private'], schema['party_b_private']]
@@ -113,6 +116,9 @@ def main():
     numeric = NUM + ['loan_to_value_ratio','rate_spread','lender_credits','loan_term',
                      'prepayment_penalty_term','intro_rate_period','multifamily_affordable_units',
                      'ffiec_msa_md_median_family_income'] + [c for c in private[1] if c.startswith('tract_')]
+    if args.categorical_loan_term:
+        # Preserve observed terms and reporting tokens; do not invent fractional months.
+        numeric = [field for field in numeric if field != 'loan_term']
     args.out.mkdir(parents=True, exist_ok=False)
     ctx = mp.get_context('spawn')
     pipes, workers = [], []
@@ -120,7 +126,7 @@ def main():
         for index, name in enumerate(('a', 'b')):
             pipe, child = ctx.Pipe()
             process = ctx.Process(target=worker, args=(
-                child, args.source/f'party_{name}_train.csv', [shared, private[index]], numeric, 43+index,
+                child, args.source/f'party_{name}_train.csv', [shared, private[index]], numeric, args.seed+1+index,
             ))
             process.start()
             child.close()
@@ -204,6 +210,8 @@ def main():
         (args.out/'report.json').write_text(json.dumps({
             'shared':shared,'party_a_private':private[0],'party_b_private':private[1],
             'epochs':args.epochs,'rows':args.rows,'device':device,
+            'seed':args.seed,
+            'loan_term_encoding':'categorical' if args.categorical_loan_term else 'continuous',
             'exchange':['alignment digest','decision labels from A','batch indices',
                         'embeddings','gradients','synthetic logits and decoded synthetic rows'],
             'deployment':'Local process simulation. No formal privacy guarantee.',
