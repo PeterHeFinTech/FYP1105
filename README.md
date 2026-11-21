@@ -122,6 +122,8 @@ See [evaluation details](docs/evaluation.md) for protocol, options and limits.
 
 ## Two-party generator fidelity and diversity
 
+Start with the [plain-English progress walkthrough with five graphs](docs/CreditLens_Progress_Walkthrough.md).
+
 The two-worker experiment generates one 99-column application from an action code
 and noise. The updated [fidelity and diversity benchmark](docs/federated_diversity.md)
 compares the published sample with the original Delaware holdout. Its figures

@@ -45,9 +45,9 @@ resampling ranges are not uncertainty across independently trained models.
 ## VS Code workflow
 
 Open this repository folder (`FYP1105-analysis`) in VS Code. The changes are on
-`improvements/visual-audit-discrete-terms`. Review Source Control before syncing.
+`main`. Review Source Control before syncing.
 The publish command is:
 
 ```bash
-git push -u origin improvements/visual-audit-discrete-terms
+git push origin main
 ```
