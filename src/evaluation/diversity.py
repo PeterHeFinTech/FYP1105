@@ -143,7 +143,8 @@ def canonical(frame, numeric):
 
 def figures(out, real, syn, calibration, numeric):
     plt.rcParams.update(
-        {"font.size": 9, "axes.spines.top": False, "axes.spines.right": False}
+        {"font.size": 9, "axes.spines.top": False, "axes.spines.right": False,
+         "svg.fonttype": "none"}
     )
     fig, axes = plt.subplots(3, 3, figsize=(8, 6.4), sharex="col")
     for col, (field, title) in enumerate(MONEY.items()):
@@ -301,6 +302,10 @@ def figures(out, real, syn, calibration, numeric):
     for ext in ['png', 'svg']:
         fig.savefig(out / ('cross_party_correlations.'+ext), dpi=190, bbox_inches='tight')
     plt.close(fig)
+    for path in out.glob('*.svg'):
+        path.write_text('\n'.join(line.rstrip() for line in
+                                  path.read_text(encoding='utf-8').splitlines())+'\n',
+                        encoding='utf-8')
 
 
 def main():
